@@ -36,7 +36,7 @@ Artifact 에 입력한 프로젝트 명으로 zip파일이 다운로드 된다.
 --------
 
 콘솔창을 하나 더 연 후에, 해당 경로로 이동을 하여 httpie 로 확인을 해볼수 있다.
-([Httpie-설치](https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Httpie-설치))
+([Httpie-도구 설치하기](https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Httpie-설치))
 
 ```
 $ http localhost:8080
