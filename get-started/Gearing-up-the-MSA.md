@@ -121,7 +121,7 @@ public class Person {
     int age;
     String address;
 
-        public String getName() {
+    public String getName() {
         return name;
     }
 
