@@ -32,6 +32,15 @@ Artifact 에 입력한 프로젝트 명으로 zip파일이 다운로드 된다.
 
 `mvn spring-boot:run -Dserver.port=8081`
 
+[Tip Java9 이상에서 빌드 오류 - JAXB 관련 Class 못찾는 - 가 나는 경우 아래 dependency를 pom.xml에 추가한다] 
+```
+   <dependency>
+        <groupId>javax.xml.bind</groupId>
+        <artifactId>jaxb-api</artifactId>
+        <version>2.3.0</version>
+    </dependency>
+```
+
 해당 서비스 확인하기
 --------
 
