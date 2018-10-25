@@ -3,7 +3,8 @@ Sample Project download
 
 https://github.com/uengine-oss 으로 들어가서  
 https://github.com/uengine-oss/msa-tutorial-class-management-monolith 를 git clone 한다
-(다른 예제: 보험사 예제 - https://github.com/jinyoung/sw-modeling-example-msa)
+
+(또 다른 예제: 보험사 예제 - https://github.com/jinyoung/sw-modeling-example-msa)
 ```
 $ git clone https://github.com/uengine-oss/msa-tutorial-class-management-monolith.git
 $ cd msa-tutorial-class-management-monolith
