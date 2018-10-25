@@ -140,7 +140,7 @@ public interface PersonRepository extends PagingAndSortingRepository<Person, Lon
 
 ***
 이제 프로젝트를 다시 run을 한 후에 콘솔창에서 아래와 같이 profile을 조회하여 보자
-[httpie 도구 설치하기](https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Httpie-%EC%84%A4%EC%B9%98)
+([httpie 도구 설치하기](https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Httpie-%EC%84%A4%EC%B9%98))
 ```
 $ http http://localhost:8080/
 
