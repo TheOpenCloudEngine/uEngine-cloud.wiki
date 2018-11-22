@@ -1,6 +1,7 @@
 
 # Install Istio
 ```
+cd ~
 curl -L https://git.io/getLatestIstio | ISTIO_VERSION=1.0.0 sh -
 cd ./istio-*
 export PATH=$PWD/bin:$PATH  # istioctl 명령을 어디서나 쓸 수 있게
