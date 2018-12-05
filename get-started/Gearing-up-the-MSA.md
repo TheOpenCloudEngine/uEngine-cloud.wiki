@@ -207,7 +207,7 @@ $ http http://localhost:8080/persons page==1
 이제 POST를 사용하여 데이터를 넣어보자
 
 ```
-$ http POST http://localhost:8080/persons name="uengine1" address="uengine 1번째"
+$ http POST http://localhost:8080/persons name="홍길동" address="서울시 강남구 논현동 111"
 
 {
     "_links": {
@@ -218,9 +218,9 @@ $ http POST http://localhost:8080/persons name="uengine1" address="uengine 1번�
             "href": "http://localhost:8080/persons/1"
         }
     },
-    "address": "uengine 1번째",
+    "address": "홍길동",
     "age": 0,
-    "name": "uengine1"
+    "name": "서울시 강남구 논현동 111"
 }
 ```
 
@@ -237,9 +237,9 @@ $ http PATCH "http://localhost:8080/persons/1" age=10
             "href": "http://localhost:8080/persons/1"
         }
     },
-    "address": "uengine 1번째",
+    "address": "홍길동",
     "age": 10,
-    "name": "uengine1"
+    "name": "서울시 강남구 논현동 111"
 }
 ```
 
@@ -250,4 +250,4 @@ $ http "http://localhost:8080/persons/1" page==1 size==5 sort=="name"
 $ http "http://localhost:8080/persons/1" page==1 size==5 sort=="name,asc"
 ```
 
-### 이렇게 사용하는 것을 ([HATEOAS](https://spring.io/understanding/HATEOAS)) 라고 한다
+### 이렇게 기본적인 수준높은 ([HATEOAS](https://spring.io/understanding/HATEOAS)) RESTful API 를 자동생성함.
