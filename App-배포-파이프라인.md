@@ -18,3 +18,9 @@
   - 나머지 passed는 이전에 배포했던 버전의 파이프라인 기록이다.
   - failed는 빌드 또는 배포가 실패한 버전의 파이프라인 기록이다.
 ````
+1. 현재 Running중인 상태의 파이프라인을 확인하기 위해서 running을 눌러주면 어느 단계가 진행중인지 확인 할 수 있다.
+![image](https://user-images.githubusercontent.com/16382067/49492135-6fd9d900-f89a-11e8-9a0d-90fdfba38462.png)
+
+1. 그리고 진행중인 단계 혹은, 완료된 단계를 선택하면 해당 단계의 진행사항 또는 완료된 사항의 터미널을 확인 할 수 있다.
+![image](https://user-images.githubusercontent.com/16382067/49492226-c8a97180-f89a-11e8-98b0-7be01b018a86.png)
+
