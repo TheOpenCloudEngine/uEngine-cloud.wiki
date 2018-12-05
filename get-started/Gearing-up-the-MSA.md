@@ -251,3 +251,5 @@ $ http "http://localhost:8080/persons/1" page==1 size==5 sort=="name,asc"
 ```
 
 ### 이렇게 기본적인 수준높은 ([HATEOAS](https://spring.io/understanding/HATEOAS)) RESTful API 를 자동생성함.
+참고: https://hackernoon.com/restful-api-designing-guidelines-the-best-practices-60e1d954e7c9
+
