@@ -81,14 +81,14 @@ kubectl apply -f samples/bookinfo/networking/bookinfo-gateway.yaml
 kubectl create -f samples/bookinfo/networking/destination-rule-all-mtls.yaml
 ```
 
+접속 주소를 알아낸다 (EXTERNAL IP):
 ```
-export INGRESS_HOST=$(kubectl -n istio-system get service istio-ingressgateway -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+kubectl -n istio-system get service istio-ingressgateway
 ```
 
-Test the service
-```
-curl -o /dev/null -s -w "%{http_code}\n" http://${INGRESS_HOST}/productpage   # must return 200
-```
+웹 브라우저에서 접속해본다:
+>  http://<EXTERNAL IP>/productpage
+
 # Routing Rule 의 변경과 Canary
 
 ```
