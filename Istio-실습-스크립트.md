@@ -87,7 +87,7 @@ kubectl -n istio-system get service istio-ingressgateway
 ```
 
 웹 브라우저에서 접속해본다:
->  http://<EXTERNAL IP>/productpage
+>  http://(EXTERNAL IP)/productpage
 
 # Routing Rule 의 변경과 Canary
 
