@@ -86,6 +86,11 @@ kubectl create -f samples/bookinfo/networking/destination-rule-all-mtls.yaml
 kubectl -n istio-system get service istio-ingressgateway
 ```
 
+방화벽을 연다:
+```
+gcloud compute firewall-rules create allow-book --allow tcp:80,tcp:443
+```
+
 웹 브라우저에서 접속해본다:
 >  http://(EXTERNAL IP)/productpage
 
