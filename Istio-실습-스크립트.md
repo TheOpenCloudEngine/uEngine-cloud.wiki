@@ -80,16 +80,23 @@ kubectl get pods
 kubectl apply -f samples/bookinfo/networking/bookinfo-gateway.yaml
 kubectl create -f samples/bookinfo/networking/destination-rule-all-mtls.yaml
 ```
-
-접속 주소를 알아낸다 (EXTERNAL IP):
+정보 얻기
 ```
+export INGRESS_HOST=$(kubectl -n istio-system get service istio-ingressgateway -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+export INGRESS_PORT=$(kubectl -n istio-system get service istio-ingressgateway -o jsonpath='{.spec.ports[?(@.name=="http2")].port}')
 kubectl -n istio-system get service istio-ingressgateway
 ```
+ Open firewall for the service
+```
+export GATEWAY_URL=${INGRESS_HOST}:${INGRESS_PORT}
+gcloud compute firewall-rules create allow-book --allow tcp:${INGRESS_PORT},tcp:443
+```
+Test the service
+```
+curl -o /dev/null -s -w "%{http_code}\n" http://${GATEWAY_URL}/productpage   # must return 200
+```
 
-방화벽을 연다:
-```
-gcloud compute firewall-rules create allow-book --allow tcp:80,tcp:443
-```
+
 
 웹 브라우저에서 접속해본다:
 >  http://(EXTERNAL IP)/productpage
