@@ -83,17 +83,11 @@ kubectl create -f samples/bookinfo/networking/destination-rule-all-mtls.yaml
 
 ```
 export INGRESS_HOST=$(kubectl -n istio-system get service istio-ingressgateway -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
-export INGRESS_PORT=$(kubectl -n istio-system get service istio-ingressgateway -o jsonpath='{.spec.ports[?(@.name=="http2")].port}')
 ```
 
-Open firewall for the service
-```
-export GATEWAY_URL=${INGRESS_HOST}:${INGRESS_PORT}
-gcloud compute firewall-rules create allow-book --allow tcp:${INGRESS_PORT},tcp:443
-```
 Test the service
 ```
-curl -o /dev/null -s -w "%{http_code}\n" http://${GATEWAY_URL}/productpage   # must return 200
+curl -o /dev/null -s -w "%{http_code}\n" http://${INGRESS_HOST}/productpage   # must return 200
 ```
 # Routing Rule 의 변경과 Canary
 
