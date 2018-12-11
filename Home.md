@@ -2,6 +2,8 @@
 1. [Open Cloud Engine](https://github.com/TheOpenCloudEngine/TheOpenCloudEngine.github.io-campus/blob/master/%E1%84%8B%E1%85%B2%E1%84%8B%E1%85%A6%E1%86%AB%E1%84%8C%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A9%E1%86%AF%E1%84%85%E1%85%AE%E1%84%89%E1%85%A7%E1%86%AB%E1%84%8C%E1%85%B3%20-%20MSA%20%E1%84%80%E1%85%A1%E1%86%BC%E1%84%8B%E1%85%B4.pdf)
 1. [[사용자 가이드|사용자 가이드]]
 
+[Tip] 강의 스크립트 링크 - https://workflowy.com/s/msa/27a0ioMCzlpV04Ib
+
 # MSA 개요
 1. https://www.slideshare.net/pongsor/micro-service-architecture-84941530
 1. [[Spring Cloud 기본|Spring-Boot-와--Spring-Cloud-기본]]
