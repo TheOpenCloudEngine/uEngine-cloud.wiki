@@ -169,6 +169,37 @@ ENTRYPOINT ["java","-Xmx256M","-Djava.security.egd=file:/dev/./urandom","-Dserve
  # Update Complete. ⎈ Happy Helming!⎈
 ```
 
+### 6. kafka 설치
+###### Helm을 설치하였으면, Helm을 이용하여 Kafka를 설치하는 과정이다.
+```
+ > helm repo add incubator http://storage.googleapis.com/kubernetes-charts-incubator
+ 
+ > helm install --name education-kafka incubator/kafka
+ # NAME:   education-kafka
+ # LAST DEPLOYED: Thu Dec 20 15:03:51 2018
+ # NAMESPACE: default
+ # STATUS: DEPLOYED
+ # ...
+ # To create a message in the above session, simply type the message and press "enter"
+ # To end the producer session try: Ctrl+C
+ * Kafka 설치가 완료.
+
+ > kubectl get svc
+ # NAME                                 TYPE           CLUSTER-IP      EXTERNAL-IP     PORT(S)                 AGE
+ # class-course                         LoadBalancer   10.11.244.188   <External IP>   8080:30729/TCP               18m
+ # education-kafka                      ClusterIP      10.11.241.112   <none>          9092/TCP                     1m
+ # education-kafka-headless             ClusterIP      None            <none>          9092/TCP                     1m
+ # education-kafka-zookeeper            ClusterIP      10.11.255.102   <none>          2181/TCP                     1m
+ # education-kafka-zookeeper-headless   ClusterIP      None            <none>          2181/TCP,3888/TCP,2888/TCP   1m
+```
+
+### 7. 결과
+###### Kafka의 설치가 완료되었다면 class-course 가 정상적으로 작동하는지 확인을 해본다.
+```
+ > http <external ip>:8080/courses title="MSA 과정"  # 성공
+ > http <external ip>:8080/clazzes startDate="2019-1-1"  # 성공
+```
+
 ## 기본 nginx 서버의 배포
 #### 1. 배포
 ```
