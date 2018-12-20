@@ -2,6 +2,7 @@
 
 ## 도커라이징
 ### Python
+
 ###### 예제 - [https://docs.docker.com/get-started/part2/#dockerfile](https://docs.docker.com/get-started/part2/#dockerfile)
 #### 1. 폴더 생성
 ```
@@ -91,3 +92,4 @@ ADD /target/*-exec.jar app.jar    # 애플리케이션 산출물 복제 - ADD a 
 EXPOSE 9093     # 포트 공개 
 ENTRYPOINT ["java","-Xmx256M","-Djava.security.egd=file:/dev/./urandom","-Dserver.port=9093","-jar","/app.jar"]    # 마지막 실행
 ```
+
