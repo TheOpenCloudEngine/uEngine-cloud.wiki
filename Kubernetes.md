@@ -74,26 +74,20 @@ Redis
 ```
 
 ### Java
-### 1. 폴더 생성
-```
- > cd ~
- > mkdir docker-test-java
- > cd docker-test-java
+#### 1. 예제 프로젝트 다운로드
+``` 
+ > git clone https://github.com/jinyoung/2018-public-education.git
 ```
 
-### 2. 파일 생성
-1. Dockerfile
-```Dockerfile
-# Dockerfile
-
-FROM openjdk:8u111-jdk-alpine     # 상속할 이미지 도커 이름.
-VOLUME /tmp   # 볼륨 
-ADD /target/*-exec.jar app.jar    # 애플리케이션 산출물 복제 - ADD a b - a (명령을 실행하는 머신) 를 내부 (이미지)ㅜ 의 b 로 복사
-EXPOSE 9093     # 포트 공개 
-ENTRYPOINT ["java","-Xmx256M","-Djava.security.egd=file:/dev/./urandom","-Dserver.port=9093","-jar","/app.jar"]    # 마지막 실행
+#### 2. 예제 프로젝트 빌드
+```
+ > cd 2018-public-education/
+ > ls
+ > mvn package -B -Dmaven.test.skip=true
+ > cd course/
 ```
 
-### 3. Docker 이미지 생성
+#### 3. Docker 이미지 생성
 ```
  > docker build -t gcr.io/[Project ID]/class-course:v1 .
  # Sending build context to Docker daemon  64.76MB
@@ -123,7 +117,7 @@ ENTRYPOINT ["java","-Xmx256M","-Djava.security.egd=file:/dev/./urandom","-Dserve
  * Pending이 완료되면 해당하는 External Ip로 접속을 해본다.
 ```
 
-### 4. 오류
+#### 4. 오류
 ###### 위의 과정을 거치면 정상적으로 접속이 되지않는다.
 ###### 오류로그를 확인하여 본다.
 
@@ -138,7 +132,7 @@ ENTRYPOINT ["java","-Xmx256M","-Djava.security.egd=file:/dev/./urandom","-Dserve
  * 에러 로그를 확인하여보면, kafka가 없음을 확인 할 수 있다.
 ```
 
-### 5. Helm 설치
+#### 5. Helm 설치
 ###### Helm은 Kafka 설치를 위하여 진행되는 과정이다.
 ```
  > curl https://raw.githubusercontent.com/kubernetes/helm/master/scripts/get | bash
@@ -169,7 +163,7 @@ ENTRYPOINT ["java","-Xmx256M","-Djava.security.egd=file:/dev/./urandom","-Dserve
  # Update Complete. ⎈ Happy Helming!⎈
 ```
 
-### 6. kafka 설치
+#### 6. kafka 설치
 ###### Helm을 설치하였으면, Helm을 이용하여 Kafka를 설치하는 과정이다.
 ```
  > helm repo add incubator http://storage.googleapis.com/kubernetes-charts-incubator
@@ -193,11 +187,29 @@ ENTRYPOINT ["java","-Xmx256M","-Djava.security.egd=file:/dev/./urandom","-Dserve
  # education-kafka-zookeeper-headless   ClusterIP      None            <none>          2181/TCP,3888/TCP,2888/TCP   1m
 ```
 
-### 7. 결과
+#### 7. 테스트
 ###### Kafka의 설치가 완료되었다면 class-course 가 정상적으로 작동하는지 확인을 해본다.
 ```
  > http <external ip>:8080/courses title="MSA 과정"  # 성공
  > http <external ip>:8080/clazzes startDate="2019-1-1"  # 성공
+```
+정상적으로 성공이 된다면, 나머지 서비스(Marketing, Calender)도 진행한다.
+
+#### 8. 최종 테스트
+###### 나머지 서비스를 모두 정상적으로 구동하였는지 확인하는 테스트이다.
+```
+ > http 23.236.57.186:8080/courses title="SOA"
+
+ > http 23.236.57.186:8080/clazzes course="http://23.236.57.186:8080/courses/1" startDate="2019-2-1" instructorName="장진영"
+ 
+ * (달력 서비스가 Core domain 의 이벤트를 받았는지 확인)
+
+ > http 35.238.50.250:8088/schedules     # 장진영의 일정이 확인되면 됨.
+
+ * (마케팅 서비스가 Core domain 의 이벤트를 받았는지 확인)
+
+ > kubectl logs (marketing 의 pod name) -f    # 광고메일 발송 내역이 확인됨.
+
 ```
 
 ## 기본 nginx 서버의 배포
