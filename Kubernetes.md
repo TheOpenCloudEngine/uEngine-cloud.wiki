@@ -341,6 +341,16 @@ spec:
           serviceName: credit
           servicePort: 8080
 ```
+생성한 ingress.yaml을 기반으로 kubectl로 객체를 생성해준다.
+```
+ > kubectl create -f ingress.yaml
+ # ingress.extensions "web-ingress" created
+
+ > kubectl get ingress
+ # NAME          HOSTS                                ADDRESS   PORTS     AGE
+ # web-ingress   blue.example.com,green.example.com             80        9s
+ * 정상적으로 구동된 것을 확인 할 수 있다.
+```
 
 #### 2. 기본 nginx ingress provider 설치
 ###### 이전에 사용한 Helm을 이용하여 설치한다.
@@ -358,3 +368,17 @@ spec:
 
  * 해당 External-IP가 ingress 접속 주소이다.
 ```
+
+Ingress 접속 주소로 접속을 하면 아래와 같은 화면이 나온다.
+![image](https://user-images.githubusercontent.com/16382067/50270023-89227e00-0473-11e9-9019-8824bccb1d15.png)
+
+해당 화면은 ingress.yaml 파일 내용을 확인하면
+```yaml
+spec:
+  rules:
+  - host: blue.example.com
+```
+host가 blue.example.com 으로 설정되어 있는것을 확인 할 수 있다.
+hosts 파일을 수정하여 주면된다.
+e.g) xx.xx.xx.xx blue.example.com green.example.com
+
