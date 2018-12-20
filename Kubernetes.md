@@ -67,7 +67,7 @@ Redis
  > docker images
 
 # REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
-# my-python           latest              cd25c782829d        14 minutes ago      131MB
+# my-python           latest              <Image ID>          14 minutes ago      131MB
  
  > docker run -p 8001:80 my-python
 ```
