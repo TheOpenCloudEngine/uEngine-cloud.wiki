@@ -378,7 +378,13 @@ spec:
   rules:
   - host: blue.example.com
 ```
-host가 blue.example.com 으로 설정되어 있는것을 확인 할 수 있다.
-hosts 파일을 수정하여 주면된다.
-e.g) xx.xx.xx.xx blue.example.com green.example.com
+host가 blue.example.com 으로 설정되어 있는것을 확인 할 수 있다.  
+따라서, hosts 파일을 수정하여준다.
 
+```
+Linux 환경: /etc/hosts
+Windows 환경: C:₩Windows₩System32₩drivers₩etc₩hosts.txt
+* 윈도우 설치경로에 따라 다를수 있음
+
+e.g) xx.xx.xx.xx blue.example.com green.example.com
+```
