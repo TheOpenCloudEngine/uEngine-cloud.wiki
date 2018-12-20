@@ -392,6 +392,7 @@ e.g) xx.xx.xx.xx blue.example.com green.example.com
 ```
 
 #### 4. 확인
-hosts 파일을 수정하였다면 default backend - 404 가 아닌 정상적인 화면이 출력되어야 한다.  
+hosts 파일을 수정하였다면 default backend - 404 가 아닌 정상적인 화면이 출력되어야 한다. 
+   
 결과 화면 : 
 ![image](https://user-images.githubusercontent.com/16382067/50270683-c12ac080-0475-11e9-8b6d-f8e144576f97.png)
