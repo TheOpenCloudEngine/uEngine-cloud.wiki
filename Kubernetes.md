@@ -63,6 +63,10 @@ Redis
 #### 3. 도커 빌드 및 실행
 ```
  > docker build -t my-python .
+
  > docker images
+  REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+  my-python           latest              cd25c782829d        14 minutes ago      131MB
+ 
  > docker run -p 8001:80 my-python
 ```
