@@ -309,4 +309,52 @@ Redis
 
  > kubectl exec -it [pod name] -- /bin/bash
 ```
-#### 
+
+## Ingress 노출
+#### 1. ingress.yaml 파일 작성
+###### 아래와 같은 내용으로 ingress.yaml 파일을 생성한다.
+```Yaml
+# ingress.yaml
+
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: web-ingress
+  namespace: default
+spec:
+  rules:
+  - host: blue.example.com
+    http:
+      paths:
+      - path: /courses
+        backend:
+          serviceName: class-course
+          servicePort: 8080
+      - path: /schedules
+        backend:
+          serviceName: class-calendar
+          servicePort: 8088
+  - host: green.example.com
+    http:
+      paths:
+      - backend:
+          serviceName: credit
+          servicePort: 8080
+```
+
+#### 2. 기본 nginx ingress provider 설치
+###### 이전에 사용한 Helm을 이용하여 설치한다.
+
+```
+ > helm install --name nginx-ingress stable/nginx-ingress --set rbac.create=true
+```
+
+설치가 완료되었다면 ingress의 접속주소를 확인하여야 한다.
+
+```
+ > kubectl get svc nginx-ingress-controller
+ # NAME                       TYPE           CLUSTER-IP      EXTERNAL-IP       PORT(S)                      AGE
+ # nginx-ingress-controller   LoadBalancer   [Cluster-Ip]    [EXTERNAL-IP]     80:31686/TCP,443:32729/TCP   1m
+
+ * 해당 External-IP가 ingress 접속 주소이다.
+```
