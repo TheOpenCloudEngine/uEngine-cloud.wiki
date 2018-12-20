@@ -122,9 +122,11 @@ ENTRYPOINT ["java","-Xmx256M","-Djava.security.egd=file:/dev/./urandom","-Dserve
 
 # pod 를 제거해도 재생됨을 확인
  > kubectl get po
+```
 
 #### 4. Scale Out
 ###### pod를 3개로 증가시킴 (--replicas)
+
 ```
  > kubectl scale deploy nginx --replicas=3
  # deployment.extensions "nginx" scaled
@@ -145,11 +147,11 @@ ENTRYPOINT ["java","-Xmx256M","-Djava.security.egd=file:/dev/./urandom","-Dserve
  # nginx-65899c769f-hg7gv   1/1       Running   0          25s
  # nginx-65899c769f-qjmxv   1/1       Running   0          24s
  # nginx-65899c769f-wnnsj   1/1       Running   0          24s
-
 ```
 
 #### 5. 삭제
 ###### 삭제를 하기 위해서는 Deployments를 제거해야함.
+
 ```
  > kubectl delete deploy nginx
  # deployment.extensions "nginx" deleted
