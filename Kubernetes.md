@@ -93,7 +93,7 @@ EXPOSE 9093     # 포트 공개
 ENTRYPOINT ["java","-Xmx256M","-Djava.security.egd=file:/dev/./urandom","-Dserver.port=9093","-jar","/app.jar"]    # 마지막 실행
 ```
 
-## 기본 nginx 서버의 배포와 노출
+## 기본 nginx 서버의 배포
 #### 1. 배포
 ```
  > kubectl run nginx --image=nginx
@@ -110,7 +110,8 @@ ENTRYPOINT ["java","-Xmx256M","-Djava.security.egd=file:/dev/./urandom","-Dserve
    # NAME               DESIRED   CURRENT   READY     AGE
    # nginx-65899c769f   1         1         1         4m
 
- > kubectl get po -l run=nginx # "-l" 옵션은 label의 key/value 로 객체를 필터링함.
+ > kubectl get po -l run=nginx 
+   * "-l" 옵션은 label의 key/value 로 객체를 필터링함.
    # NAME                     READY     STATUS    RESTARTS   AGE
    # nginx-65899c769f-mccqx   1/1       Running   0          5m
 ```
@@ -137,7 +138,8 @@ ENTRYPOINT ["java","-Xmx256M","-Djava.security.egd=file:/dev/./urandom","-Dserve
  # nginx-65899c769f-g4w5z   1/1       Running   0          3m
  # nginx-65899c769f-xkprv   1/1       Running   0          9s
 
- > kubectl delete po --all   # pod 를 모두 지움
+ > kubectl delete po --all   
+ * pod 를 모두 지움
  # pod "nginx-65899c769f-dtq68" deleted
  # pod "nginx-65899c769f-g4w5z" deleted
  # pod "nginx-65899c769f-xkprv" deleted
@@ -159,3 +161,33 @@ ENTRYPOINT ["java","-Xmx256M","-Djava.security.egd=file:/dev/./urandom","-Dserve
  > kubectl get po
  # No resources found.
 ```
+
+## 기본 nginx 서버의 노출
+#### 1. 배포
+###### 이전 과정에서 nginx deployments를 삭제하였으므로 다시 배포부터 시작한다.
+```
+> kubectl run nginx --image=nginx
+# deployment.apps "nginx" created
+```
+
+#### 2. 서비스로 노출
+``` 
+ > kubectl expose deploy nginx --type="LoadBalancer" --port=80
+ # service "nginx" exposed
+
+ > kubectl get svc nginx -w (-w 옵션은 지속적으로 확인하도록 해준다.)
+ # NAME      TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+ # nginx     LoadBalancer   0.0.0.0         0.0.0.0       80:32518/TCP   1m
+ * EXTERNAL-IP가 <PENDING> 이라면 진행중인 상태
+```
+
+#### 3. 결과
+웹 브라우저를 열고 생성된 external ip 로 접속, Nginx welcome 메시지 확인한다.
+![image](https://user-images.githubusercontent.com/16382067/50265103-57a0b700-0461-11e9-91cd-3b9210d2bfdc.png)
+
+```
+ # 생성된 nginx 서버 linux 의 shell 에 접근
+
+ > kubectl exec -it [pod name] -- /bin/bash
+```
+#### 
