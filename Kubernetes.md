@@ -71,3 +71,23 @@ Redis
  
  > docker run -p 8001:80 my-python
 ```
+
+### Java
+### 1. 폴더 생성
+```
+ > cd ~
+ > mkdir docker-test-java
+ > cd docker-test-java
+```
+
+### 2. 파일 생성
+1. Dockerfile
+```Dockerfile
+# Dockerfile
+
+FROM openjdk:8u111-jdk-alpine     # 상속할 이미지 도커 이름.
+VOLUME /tmp   # 볼륨 
+ADD /target/*-exec.jar app.jar    # 애플리케이션 산출물 복제 - ADD a b - a (명령을 실행하는 머신) 를 내부 (이미지)ㅜ 의 b 로 복사
+EXPOSE 9093     # 포트 공개 
+ENTRYPOINT ["java","-Xmx256M","-Djava.security.egd=file:/dev/./urandom","-Dserver.port=9093","-jar","/app.jar"]    # 마지막 실행
+```
