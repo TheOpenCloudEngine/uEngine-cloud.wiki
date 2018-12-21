@@ -164,7 +164,19 @@ kubectl apply -f samples/bookinfo/networking/virtual-service-reviews-50-v3.yaml
 
 설정내역:
 ```
-
+spec:
+  hosts:
+    - reviews
+  http:
+  - route:
+    - destination:
+        host: reviews
+        subset: v1
+      weight: 50
+    - destination:
+        host: reviews
+        subset: v3
+      weight: 50
 ```
 
 ## Distributed Tracing 하기
