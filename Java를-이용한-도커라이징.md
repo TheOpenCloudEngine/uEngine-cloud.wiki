@@ -1,4 +1,4 @@
-# Java를 이용한 도커라이징
+# Java
 ## 1. 예제 프로젝트 다운로드
 ``` 
  > git clone https://github.com/jinyoung/2018-public-education.git
