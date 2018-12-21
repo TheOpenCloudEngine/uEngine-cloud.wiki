@@ -1,0 +1,16 @@
+
+kubectl autoscale deploy class-course --min=2 --max=10 --cpu-percent=50
+kubectl get po -l run=class-course -w
+
+(다른창)
+siege -r 2000 -c 200 -v http://<course 서비스의 ip>:8080/courses
+
+로드 제네레이터 siege install 방법:
+https://jason.pureconcepts.net/2011/09/installing-siege-mac-os-x-lion/
+curl -C - -O http://download.joedog.org/siege/siege-latest.tar.gz
+tar -xvf siege-latest.tar.gz
+cd siege-2.70/
+./configure
+make
+sudo make install
+kubectl get hpa class-course -o yaml # hpa = HorizontalPodAutoscaler  
