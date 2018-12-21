@@ -1,10 +1,10 @@
 # Kubernetes
 
 ## 도커라이징
-[[Python을 이용한 도커라이징]]
-[[Java를 이용한 도커라이징]]
-[[기본 nginx 서버 배포]]
-[[nginx 서버 노출]]
+[[Python을 이용한 도커라이징]]  
+[[Java를 이용한 도커라이징]]  
+[[기본 nginx 서버 배포]]  
+[[nginx 서버 노출]]  
 
 ## Ingress 노출
 #### 1. ingress.yaml 파일 작성
