@@ -3,7 +3,7 @@
 ```
 cd ~
 curl -L https://git.io/getLatestIstio | ISTIO_VERSION=1.0.0 sh -
-cd ./istio-*
+cd ~/istio-1.0.0
 export PATH=$PWD/bin:$PATH  # istioctl 명령을 어디서나 쓸 수 있게
 
 # create a role for istio administration
