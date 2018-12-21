@@ -12,3 +12,6 @@
 
 # 무정지 재배포
 #### 1. [[무정지 재배포]]
+
+# Auto Scale Out
+#### 1. [[Auto Scale Out]]
