@@ -33,7 +33,7 @@ data:
 ```
 
 ## 5. 결과 
-1. 내 컴퓨터 > etc/hosts 파일 수정하여 다음을 추가 :
+내 컴퓨터 > etc/hosts 파일 수정하여 다음을 추가 :
 ```
 <EXTERNAL IP>   bpm.uengine.io
 ```
