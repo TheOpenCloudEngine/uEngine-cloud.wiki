@@ -6,8 +6,9 @@
 > kubectl apply --filename https://github.com/knative/serving/releases/download/v0.2.2/release.yaml
 ```
 
-```Command
 ## 만약 istio가 설치 안된 상태라면 추가 작업
+```Command
+
 > kubectl create clusterrolebinding cluster-admin-binding --clusterrole=cluster-admin --user=$(gcloud config get-value core/account)
 > kubectl apply --filename https://github.com/knative/serving/releases/download/v0.2.2/istio.yaml
 ```
