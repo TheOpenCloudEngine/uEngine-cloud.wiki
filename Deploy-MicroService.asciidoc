@@ -1,0 +1,105 @@
+= Deploy Microservices
+include::_attributes.adoc[]
+
+[#deploycustomer]
+== Deploy customer
+
+
+먼저, 소스코드를 내려받습니다.
+
+[source,bash]
+----
+git clone https://github.com/TheOpenCloudEngine/istio-tutorial
+cd istio-tutorial
+----
+
+시작전에 먼저, `istioctl` 이 `PATH`에 걸려있는지 확인합니다:
+
+[source,bash]
+----
+$ istioctl version
+Version: 1.0.2
+GitRevision: d639408fded355fb906ef2a1f9e8ffddc24c3d64
+User: root@66ce69d4a51e
+Hub: gcr.io/istio-release
+GolangVersion: go1.10.1
+BuildStatus: Clean
+----
+
+=== Customer 모듈의 빌드와 패키징
+
+
+[source,bash]
+----
+cd customer/java/springboot
+mvn clean package
+docker build -t gcr.io/uengine-istio-test/customer:v1 .
+docker push gcr.io/uengine-istio-test/customer:v1
+docker images | grep customer
+----
+
+그런후에 Google Container Registry에 등록합니다.
+
+[source,bash]
+----
+kubectl apply -f <(istioctl kube-inject -f ../../kubernetes/Deployment.yml)
+kubectl create -f ../../kubernetes/Service.yml
+----
+
+
+=== Customer 를 노출
+
+다음의 명령으로 해당 워크로드(pod)가 정상적으로 기동되는지 확인합니다:
+----
+kubectl get po -w
+----
+
+상태 (status) 플래그가 `Running` 이면서 `2/2` pods 로 `Ready` 컬럼에 표시되면 정상적으로 sidecar 와 main 워크로드가 기동되었음을 확인하게 됩니다. 그러면. `Ctrl+C`를 입력하여 상태보기에서 빠져나옵니다.
+
+그런후, Customer 모듈을 테스트합니다:
+
+[source,bash]
+----
+kubectl proxy # kube 프록시를 오픈합니다. 기본 8001번 포트로 열리게 됩니다.
+curl http://..../api/v1/proxy/namespaces/default/services/customer:8080 # proxy 를 통하여 접속합니다. .... 부분은 콘솔 상단의 '웹 미리보기'에서 설정하여 열린 주소를 확인하면 됩니다.
+----
+
+마찬가지로 `preference` 와 `recommendation` 서비스 또한 연결해야 합니다. 연결하지 않으면 해당 타켓 마이크로서비스 가 서비스되지 않아 호출의 문제가 생기게 됩니다:
+
+----
+customer => I/O error on GET request for "http://preference:8080": preference; nested exception is java.net.UnknownHostException: preference
+----
+
+내부의 로그를 살펴보면,
+
+[source,bash]
+----
+stern customer -c customer
+
+or
+
+kubectl logs (customer pod 명) -c customer
+----
+
+내부의 스택트레이스를 확인할 수 있습니다:
+
+[source,bash]
+----
+org.springframework.web.client.ResourceAccessException: I/O error on GET request for "http://preference:8080": preference; nested exception is java.net.UnknownHostException: preference
+----
+
+메인 디렉토리로 이동후,
+
+[source,bash]
+----
+cd ../../..
+----
+
+[#deploypreference]
+== preference, recommend 서비스 들의 배포
+
+동일한 방법으로 prefernce 와 recommendation 서비스를 배포합니다.
+
+
+
+
