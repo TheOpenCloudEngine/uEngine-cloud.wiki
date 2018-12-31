@@ -1,0 +1,158 @@
+= Setup
+include::_attributes.adoc[]
+
+설치 방법은 크게 GKE (Google Kubernetes Engine)을 이용한 설치(설치라기 보다는 가입만으로 이미 도구가 모두 설치된 환경을 사용)와 직접 로컬에 CLI들과 kubernetes 를 설치하는 방법이 있습니다
+
+== GKE 를 사용
+
+https://cloud.google.com 로 접속하신 후, "무료사용"을 클릭합니다.
+1년 300달러 한도의 무료계정이 제공되는데, 가입시 카드번호를 요구합니다. 이는 사용자와 카드결제 가능 확인을 위함이며, 실제로 결제되지 않으니 무료사용을 추천합니다.
+상단의 shell 버튼을 클릭하여 접속하면 대부분의 CLI 툴이 모두 설치된 환경을 웹브라우저에서 사용가능합니다.
+
+기본 GKE 가입을 성공한 후에 다음의 링크의 설명에 따라 Istio 를 설치하고 기본적인 Istio 사용법을 숙지하시기 바랍니다:
+
+https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Istio-%EC%8B%A4%EC%8A%B5-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8
+
+[#prerequisite]
+== 혹은 직접 로컬에 구성
+
+You will need in this tutorial:
+
+* openshift
+** Mac: `brew install openshift-cli`
+* `minishift` 
+** https://github.com/minishift/minishift/releases[Mac OS and Fedora]
+* docker
+** https://www.docker.com/docker-mac[Mac OS]
+** Fedora: `dnf install docker`
+* kubectl
+** https://kubernetes.io/docs/tasks/tools/install-kubectl/#install-kubectl-binary-via-curl[Mac OS]
+** Fedora: `dnf install kubernetes-client`
+* `oc (eval $(minishift oc-env))`
+* Apache Maven
+** https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz[Mac OS]
+** Fedora: `dnf install maven`
+* link:https://github.com/wercker/stern[stern]
+** Mac OS: `brew install stern`
+** Fedora: `sudo curl --output /usr/local/bin/stern -L https://github.com/wercker/stern/releases/download/1.6.0/stern_linux_amd64 && sudo chmod +x /usr/local/bin/stern`
+* istioctl (will be installed via the steps below)
+* `curl`, `gunzip`, `tar` 
+** Mac OS: built-in or part of your bash shell
+** Fedora: should also be installed already, but just in case... `dnf install curl gzip tar`
+* git
+** `dnf install git`
+
+[#minishift]
+== Setup minishift
+
+Assumes `minishift`, tested with minishift v1.22.0+7163416
+
+[source,bash]
+----
+#!/bin/bash
+
+# add the location of minishift executable to PATH
+# I also keep other handy tools like kubectl and kubetail.sh
+# in that directory
+
+minishift profile set istio-tutorial
+minishift config set memory 8GB
+minishift config set cpus 3
+minishift config set vm-driver virtualbox ## or kvm, for Fedora
+minishift config set image-caching true
+minishift addon enable admin-user
+minishift addon enable anyuid
+
+minishift start
+minishift ssh -- sudo setenforce 0
+----
+
+[#environment]
+== Setup environment
+
+[source,bash]
+----
+eval $(minishift oc-env)
+eval $(minishift docker-env)
+oc login $(minishift ip):8443 -u admin -p admin
+----
+
+NOTE: In this tutorial, you will often be polling the customer endpoint with `curl`, while simultaneously viewing logs via `stern` or `kubetail.sh` and issuing commands via `oc` and `istioctl`. Consider using three terminal windows.
+
+[#istioinstallation]
+== Istio installation script
+
+[source,bash]
+----
+#!/bin/bash
+
+# Mac OS:
+curl -L https://github.com/istio/istio/releases/download/1.0.2/istio-1.0.2-osx.tar.gz | tar xz
+
+# Fedora/RHEL:
+curl -L https://github.com/istio/istio/releases/download/1.0.2/istio-1.0.2-linux.tar.gz | tar xz
+
+# Both:
+cd istio-1.0.2
+export ISTIO_HOME=`pwd`
+export PATH=$ISTIO_HOME/bin:$PATH
+
+----
+
+[source,bash]
+----
+
+oc apply -f install/kubernetes/helm/istio/templates/crds.yaml
+or
+kubectl apply -f install/kubernetes/helm/istio/templates/crds.yaml
+
+
+oc apply -f install/kubernetes/istio-demo.yaml
+or 
+kubectl apply -f install/kubernetes/istio-demo.yaml
+
+oc project istio-system
+or
+kubectl config set-context $(kubectl config current-context) --namespace=istio-system
+
+oc expose svc istio-ingressgateway
+oc expose svc servicegraph
+oc expose svc grafana
+oc expose svc prometheus
+oc expose svc tracing
+----
+
+Wait for Istio's components to be ready
+
+[source,bash]
+----
+$ oc get pods -w
+or
+$ kubectl get pods -w
+
+NAME                                        READY     STATUS      RESTARTS   AGE
+grafana-6995b4fbd7-ntp4f                    1/1       Running     0          57m
+istio-citadel-54f4678f86-jnv5s              1/1       Running     0          57m
+istio-cleanup-secrets-nch4k                 0/1       Completed   0          57m
+istio-egressgateway-5d7f8fcc7b-r76gg        1/1       Running     0          57m
+istio-galley-7bd8b5f88f-nlczb               1/1       Running     0          57m
+istio-grafana-post-install-lffq2            0/1       Completed   0          57m
+istio-ingressgateway-6f58fdc8d7-gbzzq       1/1       Running     0          57m
+istio-pilot-d99689994-zh66q                 2/2       Running     0          57m
+istio-policy-766bf4bd6d-skwkp               2/2       Running     0          57m
+istio-sidecar-injector-85ccf84984-crmhv     1/1       Running     0          57m
+istio-statsd-prom-bridge-55965ff9c8-76nx4   1/1       Running     0          57m
+istio-telemetry-55b6b5bbc7-qmf2l            2/2       Running     0          57m
+istio-tracing-77f9f94b98-kknh7              1/1       Running     0          57m
+prometheus-7456f56c96-nxdvv                 1/1       Running     0          57m
+servicegraph-684c85ffb9-f7tjp               1/1       Running     2          57m
+----
+
+And if you need quick access to the OpenShift console
+
+[source,bash]
+----
+minishift console
+----
+
+NOTE: On your first launch of the OpenShift console via `minishift`, you will receive a warning like "Your connection is not private". For our demo, simply select "Proceed to 192.168.xx.xx (unsafe)" to bypass the warning. Both the username and the password are set to `admin`, thanks to the `admin-user` add-on.
