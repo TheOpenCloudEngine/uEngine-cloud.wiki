@@ -40,7 +40,7 @@ spec:
               - name: TARGET # The environment variable printed out by the sample app
                 value: "Go Sample v1"
 ```
-```Commnad
+```Command
 > kubectl create -f service.yaml
 ```
 ## 연결해보기
@@ -50,7 +50,7 @@ spec:
 > curl -H "Host: helloworld-go.default.example.com" http://${IP_ADDRESS}
 ```
 
-기대출력
+### 기대출력
 > Hello World: Go Sample v1!
 
 ## 해킹
