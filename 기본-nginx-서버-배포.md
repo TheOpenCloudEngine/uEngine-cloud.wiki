@@ -1,12 +1,12 @@
 ## 기본 nginx 서버의 배포
 ## 1. 배포
-```
+```sh
  > kubectl run nginx --image=nginx
    # deployment.apps "nginx" created
 ```
 
 ## 2. 배포 확인
-```
+```sh
  > kubectl get deploy nginx
    # NAME      DESIRED   CURRENT   UP-TO-DATE   AVAILABLE   AGE
    # nginx     1         1         1            1           3m
@@ -22,7 +22,7 @@
 ```
 
 ## 3. 제거와 재생성
-```
+```sh
 # pod 들의 제거
  > kubectl delete po --all
 
@@ -33,7 +33,7 @@
 ## 4. Scale Out
 ###### pod를 3개로 증가시킴 (--replicas)
 
-```
+```sh
  > kubectl scale deploy nginx --replicas=3
  # deployment.extensions "nginx" scaled
  
@@ -59,7 +59,7 @@
 ## 5. 삭제
 ###### 삭제를 하기 위해서는 Deployments를 제거해야함.
 
-```
+```sh
  > kubectl delete deploy nginx
  # deployment.extensions "nginx" deleted
 
