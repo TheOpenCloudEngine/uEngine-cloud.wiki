@@ -119,9 +119,39 @@
  > http <external ip>:8080/courses title="MSA 과정"  # 성공
  > http <external ip>:8080/clazzes startDate="2019-1-1"  # 성공
 ```
-정상적으로 성공이 된다면, 나머지 서비스(Marketing, Calender)도 진행한다.
 
-## 8. 최종 테스트
+## 8. 미션
+#### class-course가 정상적으로 작동되면 나머지 서비스를 도커라이징하여 쿠버네티스로 구동시켜본다.
+1. class-calendar 서비스 구동
+1. class-marketing 서비스 구동
+
+<details>
+<summary> 해답 </summary>
+
+class-calendar service
+
+```sh
+cd ..
+> cd calendar/
+> docker build -t gcr.io/<Project-ID>/class-calendar:v1 .
+> docker push gcr.io/<Project-ID>/class-calendar:v1
+> kubectl run class-calendar --image=gcr.io/<Project-ID>/class-calendar:v1
+> kubectl expose deploy class-calendar --type="LoadBalancer" --port="8088"
+
+````
+class-marketing service
+````sh
+> cd ..
+> cd marketing/
+> docker build -t gcr.io/my-project-1531888882785/class-marketing:v1 .
+> docker push gcr.io/my-project-1531888882785/class-marketing:v1
+> kubectl run class-marketing --image=gcr.io/my-project-1531888882785/class-marketing:v1
+> kubectl logs (class-marketing 의  pod name:  kubectl get po -l run=class-marketing)
+````
+
+</details>
+
+## 9. 최종 테스트
 ###### 나머지 서비스를 모두 정상적으로 구동하였는지 확인하는 테스트이다.
 ```sh
  > http 23.236.57.186:8080/courses title="SOA"
