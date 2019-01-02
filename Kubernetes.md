@@ -28,7 +28,7 @@
 
 # DevOps
 #### 1. [[CI : Gitlab 설치]]
-#### 2. [[CD : spinnaker 설치]]
+#### 2. [CD : spinnaker 설치|[kubernetes 에 Spinnaker 설치]]
 
 # Serverless & FaaS
 #### 1. [well-explained - youtube](https://youtu.be/AxZuQIJUX4s)
