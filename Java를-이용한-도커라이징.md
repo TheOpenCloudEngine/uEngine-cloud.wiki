@@ -5,7 +5,7 @@
 ```
 
 ## 2. 예제 프로젝트 빌드
-```
+```sh
  > cd 2018-public-education/
  > ls
  > mvn package -B -Dmaven.test.skip=true
@@ -13,7 +13,7 @@
 ```
 
 ## 3. Docker 이미지 생성
-```
+```sh
  > docker build -t gcr.io/[Project ID]/class-course:v1 .
  # Sending build context to Docker daemon  64.76MB
  # Step 1/5 : FROM openjdk:8u111-jdk-alpine
@@ -60,7 +60,7 @@
 
 ## 5. Helm 설치
 ###### Helm은 Kafka 설치를 위하여 진행되는 과정이다.
-```
+```sh
  > curl https://raw.githubusercontent.com/kubernetes/helm/master/scripts/get | bash
  # Downloading https://kubernetes-helm.storage.googleapis.com/helm-v2.12.1-linux-amd64.tar.gz
  # Preparing to install helm and tiller into /usr/local/bin
@@ -91,7 +91,7 @@
 
 ## 6. kafka 설치
 ###### Helm을 설치하였으면, Helm을 이용하여 Kafka를 설치하는 과정이다.
-```
+```sh
  > helm repo add incubator http://storage.googleapis.com/kubernetes-charts-incubator
  
  > helm install --name education-kafka incubator/kafka
@@ -115,7 +115,7 @@
 
 ## 7. 테스트
 ###### Kafka의 설치가 완료되었다면 class-course 가 정상적으로 작동하는지 확인을 해본다.
-```
+```sh
  > http <external ip>:8080/courses title="MSA 과정"  # 성공
  > http <external ip>:8080/clazzes startDate="2019-1-1"  # 성공
 ```
@@ -123,7 +123,7 @@
 
 ## 8. 최종 테스트
 ###### 나머지 서비스를 모두 정상적으로 구동하였는지 확인하는 테스트이다.
-```
+```sh
  > http 23.236.57.186:8080/courses title="SOA"
 
  > http 23.236.57.186:8080/clazzes course="http://23.236.57.186:8080/courses/1" startDate="2019-2-1" instructorName="장진영"
