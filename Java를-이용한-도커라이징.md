@@ -47,7 +47,7 @@
   
 오류로그를 확인하여 본다.
 
-```
+```sh
  > kubectl get po -l run=class-course
  # NAME                            READY     STATUS    RESTARTS   AGE
  # class-course-7bc586bbb8-7fq2q   0/1       Error     5          7m
