@@ -2,10 +2,10 @@
 
 ###### 예제 - [https://docs.docker.com/get-started/part2/#dockerfile](https://docs.docker.com/get-started/part2/#dockerfile)
 ## 1. 폴더 생성
-```
- > cd ~
- > mkdir docker-test
- > cd docker-test
+```Command
+> cd ~
+> mkdir docker-test
+> cd docker-test
 ```
 
 ## 2. 파일 생성
@@ -59,13 +59,13 @@ Flask
 Redis
 ```
 ## 3. 도커 빌드 및 실행
-```
- > docker build -t my-python .
+```Command
+> docker build -t my-python .
 
- > docker images
+> docker images
 
 # REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 # my-python           latest              <Image ID>          14 minutes ago      131MB
  
- > docker run -p 8001:80 my-python
+> docker run -p 8001:80 my-python
 ```
