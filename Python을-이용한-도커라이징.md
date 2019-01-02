@@ -2,7 +2,7 @@
 
 ###### 예제 - [https://docs.docker.com/get-started/part2/#dockerfile](https://docs.docker.com/get-started/part2/#dockerfile)
 ## 1. 폴더 생성
-```Command
+```Shell
 > cd ~
 > mkdir docker-test
 > cd docker-test
