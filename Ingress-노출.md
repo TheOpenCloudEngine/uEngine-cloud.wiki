@@ -29,7 +29,7 @@ spec:
           servicePort: 8080
 ```
 생성한 ingress.yaml을 기반으로 kubectl로 객체를 생성해준다.
-```
+```sh
  > kubectl create -f ingress.yaml
  # ingress.extensions "web-ingress" created
 
@@ -42,13 +42,13 @@ spec:
 ## 2. 기본 nginx ingress provider 설치
 ###### 이전에 사용한 Helm을 이용하여 설치한다.
 
-```
+```sh
  > helm install --name nginx-ingress stable/nginx-ingress --set rbac.create=true
 ```
 
 설치가 완료되었다면 ingress의 접속주소를 확인하여야 한다.
 
-```
+```sh
  > kubectl get svc nginx-ingress-controller
  # NAME                       TYPE           CLUSTER-IP      EXTERNAL-IP       PORT(S)                      AGE
  # nginx-ingress-controller   LoadBalancer   [Cluster-Ip]    [EXTERNAL-IP]     80:31686/TCP,443:32729/TCP   1m
