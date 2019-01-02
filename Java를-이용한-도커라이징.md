@@ -128,19 +128,22 @@
 <details>
 <summary> 해답 </summary>
 
-class-calendar service
+
 
 ```sh
-cd ..
+# class-calendar service
+
 > cd calendar/
 > docker build -t gcr.io/<Project-ID>/class-calendar:v1 .
 > docker push gcr.io/<Project-ID>/class-calendar:v1
 > kubectl run class-calendar --image=gcr.io/<Project-ID>/class-calendar:v1
 > kubectl expose deploy class-calendar --type="LoadBalancer" --port="8088"
 ````
-class-marketing service
+   
+
 ````sh
-> cd ..
+# class-marketing service
+
 > cd marketing/
 > docker build -t gcr.io/<Project-ID>/class-marketing:v1 .
 > docker push gcr.io/<Project-ID>/class-marketing:v1
