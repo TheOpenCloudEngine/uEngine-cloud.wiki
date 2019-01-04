@@ -1,3 +1,6 @@
+-- 테스트 url
+http://ac1332a80044811e9884d02be6ea23ef-147988283.ap-northeast-2.elb.amazonaws.com:9000
+
 ## 사전 설정 정보
 ( AWS Ec2 기준)
 kubernetes 클러스터 노드 t2.medium 4개 (최소임)
