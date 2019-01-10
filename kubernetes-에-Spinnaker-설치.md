@@ -62,22 +62,30 @@ source <(hal --print-bash-completion)
 ```
 
 ### 클러스터 정보를 복사한다
+```
 mkdir /home/spinnaker/.kube
 cp /home/spinnaker/k8s/config /home/spinnaker/.kube/config
+```
 
 ### 클러스터 정보가 정상적으로 나오는지 확인한다.
+```
 kubectl config view
 kubectl config current-context
+```
 
 ### 쿠버니츠 클러스터 사용
+```
 hal config provider kubernetes enable
-hal config provider kubernetes account add lgeap \
+hal config provider kubernetes account add kubespinnaker \
     --docker-registries ecr-registry\
     --context $(kubectl config current-context)
+```
 
 ### aws ECR 정보 셋팅
+```
 REGION=ap-northeast-2
 aws ecr get-login --region $REGION
+```
 해당 정보로 토큰정보를 저장함
 
 
@@ -91,7 +99,7 @@ hal config provider docker-registry account add ecr-registry \
 --password
 
 hal config features edit --artifacts true
-hal config deploy edit --type distributed --account-name lgeap
+hal config deploy edit --type distributed --account-name kubespinnaker
 ```
 
 
