@@ -1,11 +1,12 @@
--- 테스트 url
-http://ac1332a80044811e9884d02be6ea23ef-147988283.ap-northeast-2.elb.amazonaws.com:9000
+-- 2018년 12월 기준..
+-- 2019년 3월 기준 -> 설정이 조금 변경됨 ( 공식 site 에서는 k8s config 설정하는 부분이 빠져있으나 전체적으론 비슷함 )
+
 
 ## 사전 설정 정보
-( AWS Ec2 기준)
-kubernetes 클러스터 노드 t2.medium 4개 (최소임)
-AWS IAM 에서 액세스 ID 및 액세스 PW 생성 - 스토리지를 S3를 사용하고, docker-registry를 ECR로 사용하기 위하여 필요함
-( docker hub 나 gcr 을 사용하려면 해당 정보가 별도 필요함 )
+( AWS Ec2 기준)  
+kubernetes 클러스터 노드 t2.medium 4개 (최소임)  
+AWS IAM 에서 액세스 ID 및 액세스 PW 생성 - 스토리지를 S3를 사용하고, docker-registry를 ECR로 사용하기 위하여 필요함  
+( docker hub 나 gcr 을 사용하려면 해당 정보가 별도 필요함 )  
 
 
 
@@ -34,7 +35,7 @@ mkdir halyard && chmod 747 halyard
 mkdir k8s && cp $HOME/.kube/config k8s/config && chmod 755 k8s/config
 ```
 
-## 접속 config 파일을 해당 폴더로 옮겨준다.
+## 접속 config 파일을 해당 폴더로 옮겨준다.(Optional)
 ```
 sftp -i .ssh/id_rsa admin@xx.xx.xx.xx
 put /root/.kube/config
